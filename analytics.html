@@ -1,0 +1,30 @@
+<script>
+(() => {
+  if (window.location.hostname !== "revalentine.streamlit.app") return;
+  if (window.__ahiruValentineAnalytics) return;
+  window.__ahiruValentineAnalytics = true;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  let referrer = "";
+  try {
+    const url = new URL(document.referrer);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      referrer = url.origin + url.pathname;
+    }
+  } catch {}
+  window.gtag("js", new Date());
+  window.gtag("config", "G-RQ7XD43X2Q", {
+    page_location: "https://revalentine.streamlit.app/",
+    page_title: "逆張りバレンタイン",
+    page_referrer: referrer,
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=G-RQ7XD43X2Q";
+  document.head.appendChild(tag);
+})();
+</script>

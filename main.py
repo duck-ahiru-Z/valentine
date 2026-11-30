@@ -3,6 +3,7 @@ import json
 import time
 from prompts import get_judge_prompt
 from gemini_api import call_judge_ai
+from analytics import render_analytics
 
 # ページ設定
 st.set_page_config(
@@ -10,6 +11,8 @@ st.set_page_config(
     page_icon="🍫", 
     layout="centered"
 )
+
+render_analytics()
 
 # ==========================================
 # ★ここを追加：サイドバーにルールを表示
